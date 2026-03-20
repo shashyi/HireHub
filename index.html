@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">Job Hiring</a>
+  <ul>
+    <li><a href="#" id="nav-home" class="active" onclick="goTo('home')">Home</a></li>
+    <li><a href="#" id="nav-jobs"                onclick="goTo('jobs')">Jobs & Apply</a></li>
+  </ul>
+</nav>
+
+
+<!-- PAGE 1: HOME -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <h1>Welcome to <span>HireHub</span></h1>
+    <p>Everything you need to know — from finding your first job to posting an opening and tracking your applicants.</p>
+    <div class="hero-btns">
+      <button class="btn btn-green" onclick="goTo('jobs')">Browse Jobs →</button>
+      <button class="btn btn-outline" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">How it Works</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="sec-title">What is HireHub?</div>
+    <p class="sec-sub">HireHub is a job hiring platform that connects job seekers and employers in one place. Here's how the app works at a glance.</p>
+
+    <div class="four-grid">
+      <div class="four-card c1">
+        <div class="icon">👤</div>
+        <div class="label">You</div>
+        <div class="desc">Job seeker or employer using the app</div>
+      </div>
+      <div class="four-card c2">
+        <div class="icon">🔍</div>
+        <div class="label">Search</div>
+        <div class="desc">Type keywords or browse open positions</div>
+      </div>
+      <div class="four-card c3">
+        <div class="icon">⚙️</div>
+        <div class="label">App</div>
+        <div class="desc">Processes your request and shows results</div>
+      </div>
+      <div class="four-card c4">
+        <div class="icon">✅</div>
+        <div class="label">Result</div>
+        <div class="desc">Jobs shown, application sent, listing posted</div>
+      </div>
+    </div>
+
+    <hr class="divider" id="how">
+
+    <div class="sec-title">How to Apply for a Job</div>
+    <p class="sec-sub">Follow these steps to find and apply for a job on HireHub. Click any step to see more details.</p>
+
+    <div class="steps">
+
+      <div class="step" onclick="toggleStep(this,0)">
+        <div class="step-num" style="background:#6366f1">1</div>
+        <div class="step-body">
+          <div class="step-title">Open HireHub and go to Browse Jobs</div>
+          <div class="step-desc">Start by going to the Jobs & Apply page from the top navigation.</div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this,1)">
+        <div class="step-num" style="background:#8b5cf6">2</div>
+        <div class="step-body">
+          <div class="step-title">Search for a job that matches you</div>
+          <div class="step-desc">Type a job title or skill in the search bar, then filter by job type if needed.</div>
+        </div> 
+      </div>
+
+      <div class="step" onclick="toggleStep(this,2)">
+        <div class="step-num" style="background:#ec4899">3</div>
+        <div class="step-body">
+          <div class="step-title">Click a job to see the full details</div>
+          <div class="step-desc">Tap any job card to open the job description, salary, and department info.</div>
+            </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this,3)">
+        <div class="step-num" style="background:#f59e0b">4</div>
+        <div class="step-body">
+          <div class="step-title">Click "Apply for this Job"</div>
+          <div class="step-desc">Hit the Apply button to open the application form below the job details.</div>
+          </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this,4)">
+        <div class="step-num" style="background:#10b981">5</div>
+        <div class="step-body">
+          <div class="step-title">Fill in your details and submit</div>
+          <div class="step-desc">Enter your name, email, and a short description. Click Submit Application when ready.</div>
+          </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this,5)">
+        <div class="step-num" style="background:#14b8a6">6</div>
+        <div class="step-body">
+          <div class="step-title">Done — your application is sent!</div>
+          <div class="step-desc">A green confirmation message will appear. The employer will review and reach out.</div>
+          </div>
+      </div>
+
+    </div>
+
+    <hr class="divider">
+
+    <div class="sec-title">What You Can Do on HireHub</div>
+    <p class="sec-sub">A quick look at all the main actions — what you do, what you enter, and what happens next. Click a row to highlight it.</p>
+
+    <div class="flow-wrap">
+      <table class="flow-table">
+        <thead>
+          <tr>
+            <th style="width:130px">Action</th>
+            <th class="h-u">You</th>
+            <th class="h-i">What you do</th>
+            <th class="h-s">What the app does</th>
+            <th class="h-o">What you see</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr onclick="pickRow(this)">
+            <td><div class="act-name">Search Jobs</div></td>
+            <td class="bu">Looking for a job</td>
+            <td class="bi">Type a title + pick a filter</td>
+            <td class="bs">Searches and filters the job list</td>
+            <td class="bo">Matching jobs appear instantly</td>
+          </tr>
+          <tr onclick="pickRow(this)">
+            <td><div class="act-name">View a Job</div></td>
+            <td class="bu">Interested in a listing</td>
+            <td class="bi">Click the job card</td>
+            <td class="bs">Loads the full job info panel</td>
+            <td class="bo">Title, salary, description, Apply button</td>
+          </tr>
+          <tr onclick="pickRow(this)">
+            <td><div class="act-name">Apply</div></td>
+            <td class="bu">Ready to apply</td>
+            <td class="bi">Fill form → Submit</td>
+            <td class="bs">Saves your application</td>
+            <td class="bo">"Application Sent!" message shown</td>
+          </tr>
+          <tr onclick="pickRow(this)">
+            <td><div class="act-name">Post a Job</div></td>
+            <td class="bu">Hiring someone</td>
+            <td class="bi">Fill job form → Publish</td>
+            <td class="bs">Saves and publishes the listing</td>
+            <td class="bo">Job goes live in Browse Jobs</td>
+          </tr>
+          <tr onclick="pickRow(this)">
+            <td><div class="act-name">Delete a Job</div></td>
+            <td class="bu">Removing a listing</td>
+            <td class="bi">Click Delete in My Listings</td>
+            <td class="bs">Removes the job from all tabs</td>
+            <td class="bo">Job is gone from the list</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <div class="sec-title">Why use HireHub?</div>
+    <p class="sec-sub">Three reasons job seekers and employers choose HireHub.</p>
+
+    <div class="info-grid">
+      <div class="info-box ib1">
+        <div class="info-tag">Fast</div>
+        <div class="info-title">Apply in minutes</div>
+        <div class="info-desc">Find a job, read the details, and submit your application — all without leaving the page.</div>
+      </div>
+      <div class="info-box ib2">
+        <div class="info-tag">Simple</div>
+        <div class="info-title">Easy to navigate</div>
+        <div class="info-desc">No confusing menus. Just search, click, fill in your details, and you're done.</div>
+      </div>
+      <div class="info-box ib3">
+        <div class="info-tag">Employers</div>
+        <div class="info-title">Track your listings</div>
+        <div class="info-desc">Post a job in seconds and see how many applicants have applied in real time.</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div style="text-align:center;padding:10px 0 20px">
+      <p style="color:#aaa;font-size:14px;margin-bottom:14px">Ready to get started?</p>
+      <button class="btn btn-dark" onclick="goTo('jobs')">Go to Jobs & Apply →</button>
+    </div>
+
+  </div>
+</div>
+
+
+  <div class="page" id="page-jobs">
+  <div class="content">
+
+    <div class="sec-title">Jobs &amp; Apply</div>
+    <p class="sec-sub">Browse open positions, apply as a job seeker, or post an opening as an employer.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('browse')"  >🔍 Browse Jobs</button>
+      <button class="tab-btn"        onclick="switchTab('employer')">📝 Post a Job</button>
+      <button class="tab-btn"        onclick="switchTab('listings')">📋 My Listings</button>
+    </div>
+
+    <div class="tab-content active" id="tab-browse">
+      <div class="search-bar">
+        <input id="sq" type="text" placeholder="Search by job title or department…" oninput="filterJobs()">
+        <select id="st" onchange="filterJobs()">
+          <option value="">All Types</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+        </select>
+        <button class="btn btn-dark" onclick="filterJobs()">Search</button>
+      </div>
+
+      <div class="job-list" id="job-list"></div>
+
+      <div class="job-detail" id="job-detail">
+        <div class="jd-title" id="jd-title"></div>
+        <div class="jd-meta"  id="jd-meta" ></div>
+        <div class="jd-desc"  id="jd-desc" ></div>
+
+        <button class="btn btn-dark" id="apply-btn" onclick="toggleApply()" style="margin-bottom:12px">
+          Apply for this Job
+        </button>
+
+        <div class="apply-form" id="apply-form">
+          <h3>📄 Application Form</h3>
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input id="a-name" type="text" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input id="a-email" type="email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="a-note" placeholder="Tell the employer why you're a great fit…"></textarea>
+          </div>
+          <button class="btn btn-green" onclick="submitApply()" style="width:100%">
+            Submit Application ✓
+          </button>
+        </div>
+
+        <div class="success-box" id="apply-ok">
+          Application Sent! The employer will reach out soon.
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-employer">
+      <div class="employer-form">
+        <h3>📋 Post a New Job Opening</h3>
+        <div class="form-group">
+          <label>Job Title *</label>
+          <input id="p-title" type="text" placeholder="e.g. Frontend Developer">
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Salary</label>
+            <input id="p-salary" type="text" placeholder="e.g. ₱35,000/mo">
+          </div>
+          <div class="form-group">
+            <label>Job Type</label>
+            <select id="p-type">
+              <option>Full-time</option>
+              <option>Part-time</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Department</label>
+          <input id="p-dept" type="text" placeholder="e.g. Engineering">
+        </div>
+        <div class="form-group">
+          <label>Job Description *</label>
+          <textarea id="p-desc" placeholder="Describe the role, responsibilities, and what you're looking for…"></textarea>
+        </div>
+        <button class="btn btn-green" onclick="postJob()" style="width:100%">
+          Publish Job ✓
+        </button>
+        <div class="success-box" id="post-ok">
+          ✅ Job posted! It's now live in Browse Jobs.
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-listings">
+      <div class="listings-box">
+        <h3>Active Job Listings</h3>
+        <table class="listings-table">
+          <thead>
+            <tr>
+              <th>Job Title</th>
+              <th>Type</th>
+              <th>Department</th>
+              <th>Applicants</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="listings-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <strong>HireHub</strong> &nbsp;·&nbsp; Job Hiring Platform &nbsp;·&nbsp; © 2025
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
